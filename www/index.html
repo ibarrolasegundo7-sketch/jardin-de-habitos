@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jardín de Hábitos</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE TEMA Y ÁREA SEGURA MÓVIL
+       ========================================================================== */
+    :root {
+      --bg-page: #f6f2e9;
+      --bg-surface: #fffdf8;
+      --bg-surface-alt: #efe8d8;
+      --bg-soil: #e4d8c3;
+      --text-primary: #273226;
+      --text-secondary: #536150;
+      --text-muted: #707d6d;
+      --border-soft: #dfd5c2;
+
+      --accent-green: #4c8c57;
+      --accent-green-hover: #3d7547;
+      --accent-green-soft: #dff0df;
+      --accent-water: #3a8fb7;
+      --accent-water-soft: #dff1f9;
+      --accent-sun: #d9822b;
+      --accent-sun-soft: #fbead5;
+      --accent-flower: #d15b7c;
+      --accent-flower-soft: #fbe3ea;
+      --accent-wilted: #9c7149;
+      --accent-wilted-soft: #efe3d6;
+      --accent-danger: #c04848;
+
+      --shadow-card: 0 4px 14px rgba(39, 50, 38, 0.07);
+      --shadow-float: 0 12px 28px rgba(39, 50, 38, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font-rounded: ui-rounded, "Hiragino Maru Gothic ProN", "Quicksand", "Comfortaa", "Arial Rounded MT Bold", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #182019;
+      --bg-surface: #222d23;
+      --bg-surface-alt: #2b382c;
+      --bg-soil: #332c24;
+      --text-primary: #eef2ea;
+      --text-secondary: #c0cbbd;
+      --text-muted: #93a190;
+      --border-soft: #364537;
+
+      --accent-green: #67b473;
+      --accent-green-hover: #7bc787;
+      --accent-green-soft: #26422b;
+      --accent-water: #5bb5df;
+      --accent-water-soft: #1f3c4b;
+      --accent-sun: #f0a14b;
+      --accent-sun-soft: #43321d;
+      --accent-flower: #ea7c9b;
+      --accent-flower-soft: #482734;
+      --accent-wilted: #c89b70;
+      --accent-wilted-soft: #3a2e23;
+      --accent-danger: #e26c6c;
+
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-float: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-rounded);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    input, select, textarea { user-select: text; font-family: inherit; color: inherit; }
+    button { font-family: inherit; color: inherit; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--accent-water);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. ESTRUCTURA MÓVIL CON ÁREA SEGURA Y BARRA INFERIOR
+       ========================================================================== */
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-top: calc(12px + var(--safe-top));
+      padding-left: 14px;
+      padding-right: 14px;
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 2px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--accent-green-soft);
+      border: 2px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(76, 140, 87, 0.28);
+    }
+
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent-flower-soft);
+      color: var(--accent-danger);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Barra de navegación inferior fija */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--bg-surface);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 8px 12px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-item {
+      min-height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item .nav-ico { font-size: 1.2rem; line-height: 1; }
+
+    .nav-item[aria-selected="true"] {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .view-panel { display: none; animation: fadeSlide 0.2s ease; }
+    .view-panel.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       3. TARJETAS, WIDGET RESUMEN Y JARDÍN
+       ========================================================================== */
+    .widget-banner {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .widget-left { display: flex; align-items: center; gap: 12px; }
+
+    .reminder-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-water-soft);
+      color: var(--accent-water);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .reminder-badge.done {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .reminder-title { margin: 0; font-size: 1rem; font-weight: 800; }
+    .reminder-sub { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-green-soft);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .garden-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .plant-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plant-card.is-done-today { border-color: var(--accent-green); }
+    .plant-card.is-thirsty { border-color: var(--accent-sun); }
+    .plant-card.is-wilted { border-color: var(--accent-wilted); }
+
+    .plant-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plant-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .habit-emoji { font-size: 1.45rem; line-height: 1.2; flex-shrink: 0; }
+    .habit-name { margin: 0; font-size: 1.04rem; font-weight: 800; overflow-wrap: anywhere; }
+    .habit-freq { margin: 2px 0 0; font-size: 0.78rem; color: var(--text-muted); }
+
+    .card-menu-btn {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    .garden-plot {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-surface-alt) 0%, var(--bg-soil) 100%);
+      border-radius: var(--radius-md);
+      padding: 14px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 150px;
+    }
+
+    .plant-svg-wrap { width: 108px; height: 108px; transform-origin: 50% 88%; }
+
+    .plant-card:not(.is-wilted) .plant-svg-wrap { animation: gentleSway 4.2s ease-in-out infinite; }
+    .plant-card.is-wilted .plant-svg-wrap { animation: wiltedDroop 5s ease-in-out infinite; }
+    .plant-card.just-watered .plant-svg-wrap { animation: waterBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    @keyframes wiltedDroop {
+      0%, 100% { transform: rotate(-3deg) scaleY(0.97); }
+      50% { transform: rotate(-1deg) scaleY(0.99); }
+    }
+    @keyframes waterBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12) translateY(-5px); }
+      100% { transform: scale(1); }
+    }
+
+    .plot-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .chip-stage { background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-soft); }
+    .chip-healthy { background: var(--accent-green-soft); color: var(--accent-green); }
+    .chip-thirsty { background: var(--accent-sun-soft); color: var(--accent-sun); }
+    .chip-wilted { background: var(--accent-wilted-soft); color: var(--accent-wilted); }
+    .chip-recovering { background: var(--accent-water-soft); color: var(--accent-water); }
+
+    .plant-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .water-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--accent-water);
+      background: var(--accent-water-soft);
+      color: var(--accent-water);
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .water-btn.done {
+      border-color: var(--accent-green);
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .water-btn.not-due {
+      border-color: var(--border-soft);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       4. PESTAÑA HOY (CHECKLIST RÁPIDO + NOTIFICACIONES LOCALES)
+       ========================================================================== */
+    .today-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+    .today-row {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .today-row.done { border-color: var(--accent-green); background: var(--accent-green-soft); }
+
+    .today-check-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--accent-water);
+      background: var(--accent-water-soft);
+      color: var(--accent-water);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .today-row.done .today-check-btn {
+      border-color: var(--accent-green);
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .section-title { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; }
+
+    .notif-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       5. ESTADÍSTICAS, CALENDARIO Y DATOS
+       ========================================================================== */
+    .stats-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; margin: 0 0 4px; }
+    .kpi-value { font-size: 1.5rem; font-weight: 800; margin: 0; }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-secondary); margin: 2px 0 0; }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .calendar-weekdays, .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .calendar-weekdays {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface-alt);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.lvl-1 { background: #cfe8d1; color: #1f4425; }
+    .cal-day.lvl-2 { background: #8ec994; color: #15331a; }
+    .cal-day.lvl-3 { background: #4c8c57; color: #ffffff; }
+    .cal-day.is-today { box-shadow: 0 0 0 2.5px var(--accent-water); }
+
+    html[data-theme="dark"] .cal-day.lvl-1 { background: #244029; color: #b9e4be; }
+    html[data-theme="dark"] .cal-day.lvl-2 { background: #33663c; color: #e2f7e4; }
+    html[data-theme="dark"] .cal-day.lvl-3 { background: #569e62; color: #0f1d11; }
+
+    .data-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ==========================================================================
+       6. MODALES Y TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 20, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 450px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary); }
+
+    .form-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-page);
+      font-size: 0.96rem;
+    }
+
+    .emoji-picker { display: flex; gap: 6px; flex-wrap: wrap; }
+    .emoji-opt {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-page);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .emoji-opt.selected { border-color: var(--accent-green); background: var(--accent-green-soft); }
+
+    .species-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .species-opt {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-page);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .species-opt.selected { border-color: var(--accent-green); background: var(--accent-green-soft); }
+
+    .days-picker { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .day-chip {
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-page);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .day-chip.selected { background: var(--accent-green); border-color: var(--accent-green); color: #ffffff; }
+
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    .toast-container {
+      position: fixed;
+      bottom: calc(82px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(92vw, 380px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text-primary);
+      color: var(--bg-page);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 2px dashed var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .garden-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-kpis { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true" id="brand-pixel-icon"></div>
+        <div>
+          <h1>Jardín de Hábitos</h1>
+          <p class="brand-sub" id="today-label">Cargando...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar modo claro u oscuro">🌙</button>
+        <button type="button" class="btn-primary" id="btn-new-habit">+ Nuevo</button>
+      </div>
+    </header>
+
+    <!-- WIDGET RESUMEN DIARIO -->
+    <section class="widget-banner" aria-label="Resumen de hoy">
+      <div class="widget-left">
+        <div class="reminder-badge" id="reminder-icon" aria-hidden="true">💧</div>
+        <div>
+          <p class="reminder-title" id="reminder-title">Hoy te faltan 0 hábitos</p>
+          <p class="reminder-sub" id="reminder-sub">Cada riego hace crecer tu jardín.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 1: JARDÍN -->
+    <main id="panel-garden" class="view-panel active" role="tabpanel" aria-labelledby="tab-garden">
+      <div class="toolbar-row">
+        <div class="filter-pills" role="group" aria-label="Filtrar plantas">
+          <button type="button" class="pill-btn active" data-filter="all">Todas</button>
+          <button type="button" class="pill-btn" data-filter="pending">Pendientes</button>
+          <button type="button" class="pill-btn" data-filter="attention">Sedientas</button>
+        </div>
+        <span class="habit-freq" id="garden-count-label"></span>
+      </div>
+      <div id="garden-grid" class="garden-grid"></div>
+    </main>
+
+    <!-- PESTAÑA 2: HOY Y NOTIFICACIONES -->
+    <section id="panel-today" class="view-panel" role="tabpanel" aria-labelledby="tab-today">
+      <div class="today-list" id="today-list"></div>
+
+      <div class="section-card">
+        <h2 class="section-title">🔔 Recordatorio diario</h2>
+        <p class="reminder-sub" style="margin-bottom: 12px;" id="notif-status-text">
+          Configura una hora para recibir un recordatorio amable en tu teléfono.
+        </p>
+        <div class="notif-controls">
+          <label class="form-label" for="global-notif-time" style="margin:0;">Hora del recordatorio:</label>
+          <input type="time" id="global-notif-time" class="form-input" style="width:auto;min-width:130px;" />
+          <button type="button" class="btn-primary" id="btn-save-notif">Activar</button>
+          <button type="button" class="btn-secondary" id="btn-disable-notif">Desactivar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: ESTADÍSTICAS Y DATOS -->
+    <section id="panel-stats" class="view-panel" role="tabpanel" aria-labelledby="tab-stats">
+      <div class="stats-kpis" id="stats-kpis"></div>
+
+      <div class="section-card">
+        <div class="calendar-header">
+          <h2 class="section-title" style="margin:0;">Calendario mensual</h2>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="icon-btn" id="btn-prev-month" aria-label="Mes anterior">◀</button>
+            <span id="calendar-month-label" style="font-weight:800;font-size:0.92rem;min-width:120px;text-align:center;text-transform:capitalize;"></span>
+            <button type="button" class="icon-btn" id="btn-next-month" aria-label="Mes siguiente">▶</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <p class="habit-freq" id="calendar-day-detail" style="margin-top:10px;">Toca un día para ver el detalle.</p>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">💾 Copia de seguridad (JSON)</h2>
+        <p class="reminder-sub" style="margin-bottom:12px;">
+          Tus hábitos se guardan localmente en el dispositivo sin internet ni cuentas.
+        </p>
+        <div class="data-actions">
+          <button type="button" class="btn-secondary" id="btn-export-json">⬇️ Exportar JSON</button>
+          <button type="button" class="btn-secondary" id="btn-import-json">⬆️ Importar JSON</button>
+          <button type="button" class="btn-secondary" id="btn-reset-demo">🌱 Datos de ejemplo</button>
+          <input type="file" id="import-file-input" accept="application/json,.json" class="sr-only" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR MÓVIL (3 PESTAÑAS) -->
+  <nav class="bottom-nav" role="tablist" aria-label="Navegación principal">
+    <button type="button" class="nav-item" role="tab" id="tab-garden" aria-selected="true" aria-controls="panel-garden">
+      <span class="nav-ico" aria-hidden="true">🌱</span>
+      <span>Jardín</span>
+    </button>
+    <button type="button" class="nav-item" role="tab" id="tab-today" aria-selected="false" aria-controls="panel-today">
+      <span class="nav-ico" aria-hidden="true">☀️</span>
+      <span>Hoy</span>
+    </button>
+    <button type="button" class="nav-item" role="tab" id="tab-stats" aria-selected="false" aria-controls="panel-stats">
+      <span class="nav-ico" aria-hidden="true">📊</span>
+      <span>Estadísticas</span>
+    </button>
+  </nav>
+
+  <!-- MODAL CREAR / EDITAR HÁBITO -->
+  <div class="modal-backdrop" id="habit-modal" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="habit-modal-title">Nuevo hábito</h2>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <form id="habit-form">
+        <input type="hidden" id="habit-id" />
+        <div class="form-group">
+          <label class="form-label" for="habit-name-input">Nombre del hábito</label>
+          <input type="text" id="habit-name-input" class="form-input" maxlength="80" placeholder="Ej. Beber agua, leer 20 min..." required />
+        </div>
+        <div class="form-group">
+          <span class="form-label">Ícono</span>
+          <div class="emoji-picker" id="emoji-picker"></div>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Planta</span>
+          <div class="species-picker" id="species-picker"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="habit-freq-select">Frecuencia</label>
+          <select id="habit-freq-select" class="form-input">
+            <option value="daily">Todos los días</option>
+            <option value="custom">Días concretos de la semana</option>
+          </select>
+        </div>
+        <div class="form-group" id="custom-days-group" style="display:none;">
+          <span class="form-label">Elige los días</span>
+          <div class="days-picker" id="days-picker"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="habit-notif-input">Recordatorio propio (opcional)</label>
+          <input type="time" id="habit-notif-input" class="form-input" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-danger" id="btn-delete-habit" style="margin-right:auto;display:none;">🗑️ Eliminar</button>
+          <button type="button" class="btn-secondary" id="btn-cancel-modal">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog" style="max-width:360px;">
+      <div class="modal-header"><h2 id="confirm-title">Confirmar</h2></div>
+      <p id="confirm-message" style="margin:0 0 16px;color:var(--text-secondary);"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="btn-confirm-cancel">Cancelar</button>
+        <button type="button" class="btn-danger" id="btn-confirm-ok">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ========================================================================
+         1. PUENTE NATIVO CAPACITOR (HAPTICS, NOTIFICACIONES, SPLASH, STATUSBAR)
+         ======================================================================== */
+      const NativeBridge = {
+        get plugins() {
+          return (window.Capacitor && window.Capacitor.Plugins) ? window.Capacitor.Plugins : {};
+        },
+        isNative() {
+          return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+        },
+        async hideSplash() {
+          try {
+            if (this.plugins.SplashScreen) await this.plugins.SplashScreen.hide();
+          } catch (_) {}
+        },
+        async syncStatusBar(theme) {
+          try {
+            if (this.plugins.StatusBar) {
+              await this.plugins.StatusBar.setStyle({ style: theme === "dark" ? "DARK" : "LIGHT" });
+              await this.plugins.StatusBar.setBackgroundColor({ color: theme === "dark" ? "#182019" : "#f6f2e9" });
+            }
+          } catch (_) {}
+        },
+        async hapticWater() {
+          try {
+            if (this.plugins.Haptics) {
+              await this.plugins.Haptics.impact({ style: "LIGHT" });
+              return;
+            }
+            if (navigator.vibrate) navigator.vibrate(15);
+          } catch (_) {}
+        },
+        async hapticBloom() {
+          try {
+            if (this.plugins.Haptics) {
+              await this.plugins.Haptics.notification({ type: "SUCCESS" });
+              return;
+            }
+            if (navigator.vibrate) navigator.vibrate([25, 45, 35]);
+          } catch (_) {}
+        },
+        async scheduleAllNotifications(state) {
+          const LN = this.plugins.LocalNotifications;
+          if (!LN) return { native: false };
+          try {
+            const perm = await LN.requestPermissions();
+            if (perm.display !== "granted") return { native: true, granted: false };
+
+            const pending = await LN.getPending();
+            if (pending && Array.isArray(pending.notifications) && pending.notifications.length) {
+              await LN.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+            }
+
+            const notifications = [];
+            if (state.globalReminder && state.globalReminder.enabled && state.globalReminder.time) {
+              const [hour, minute] = state.globalReminder.time.split(":").map(Number);
+              notifications.push({
+                id: 1001,
+                title: "🌱 Tu jardín te espera",
+                body: "Tómate un momento para regar tus hábitos de hoy.",
+                schedule: { on: { hour, minute }, repeats: true, allowWhileIdle: true }
+              });
+            }
+
+            state.habits.forEach((h, idx) => {
+              if (h.reminderTime && /^\d{2}:\d{2}$/.test(h.reminderTime)) {
+                const [hour, minute] = h.reminderTime.split(":").map(Number);
+                notifications.push({
+                  id: 2000 + idx,
+                  title: `${h.emoji} ${h.name}`,
+                  body: "Hora de regar esta planta en tu jardín.",
+                  schedule: { on: { hour, minute }, repeats: true, allowWhileIdle: true }
+                });
+              }
+            });
+
+            if (notifications.length) {
+              await LN.schedule({ notifications });
+            }
+            return { native: true, granted: true, count: notifications.length };
+          } catch (_) {
+            return { native: true, granted: false };
+          }
+        },
+        onAppResume(callback) {
+          try {
+            if (this.plugins.App && typeof this.plugins.App.addListener === "function") {
+              this.plugins.App.addListener("appStateChange", ({ isActive }) => {
+                if (isActive) callback();
+              });
+            }
+          } catch (_) {}
+        }
+      };
+
+      /* ========================================================================
+         2. UTILIDADES DE FECHA Y CATÁLOGOS
+         ======================================================================== */
+      const DateUtils = {
+        toKey(date) {
+          const y = date.getFullYear();
+          const m = String(date.getMonth() + 1).padStart(2, "0");
+          const d = String(date.getDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        },
+        fromKey(key) {
+          const [y, m, d] = key.split("-").map(Number);
+          return new Date(y, m - 1, d);
+        },
+        todayKey() { return this.toKey(new Date()); },
+        addDays(key, delta) {
+          const dt = this.fromKey(key);
+          dt.setDate(dt.getDate() + delta);
+          return this.toKey(dt);
+        },
+        diffDays(fromKey, toKey) {
+          return Math.round((this.fromKey(toKey) - this.fromKey(fromKey)) / 86400000);
+        },
+        formatReadable(date) {
+          return date.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+        }
+      };
+
+      const EMOJI_OPTIONS = ["💧", "📖", "🏃", "🧘", "🥗", "🎸", "✍️", "💤", "🧹", "☀️"];
+      const WEEKDAYS_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+      const PLANT_SPECIES = {
+        sunflower: { name: "Girasol", petal: "#f4c430", center: "#6d411c", leaf: "#4e9a51", leafDark: "#367339", pot: "#c76b43", potRim: "#de8259" },
+        lavender:  { name: "Lavanda", petal: "#9b72cf", center: "#c3a6eb", leaf: "#5c9e72", leafDark: "#3e7852", pot: "#b87b5e", potRim: "#d19377" },
+        cactus:    { name: "Cactus",  petal: "#e66c8c", center: "#ffd166", leaf: "#499f68", leafDark: "#2f784a", pot: "#c96f49", potRim: "#e28a64" },
+        strawberry:{ name: "Fresa",   petal: "#e34f5a", center: "#ffe184", leaf: "#54a24b", leafDark: "#397a32", pot: "#c26c4b", potRim: "#da8767" },
+        bonsai:    { name: "Bonsái",  petal: "#eb8db5", center: "#f7c6db", leaf: "#4c9658", leafDark: "#326e3c", pot: "#5b7c8d", potRim: "#7699ab" }
+      };
+
+      /* ========================================================================
+         3. MOTOR DE PLANTAS Y PIXEL ART SVG
+         ======================================================================== */
+      const PlantEngine = {
+        getStage(totalDays) {
+          if (totalDays >= 30) return { level: 5, label: "Florecida" };
+          if (totalDays >= 15) return { level: 4, label: "Adulta" };
+          if (totalDays >= 7)  return { level: 3, label: "Joven" };
+          if (totalDays >= 3)  return { level: 2, label: "Brote" };
+          return { level: 1, label: "Semilla" };
+        },
+        isDueOnDate(habit, dateKey) {
+          if (habit.frequency === "daily") return true;
+          const dow = DateUtils.fromKey(dateKey).getDay();
+          return Array.isArray(habit.daysOfWeek) && habit.daysOfWeek.includes(dow);
+        },
+        isCompletedOn(habit, dateKey) { return habit.completedDates.includes(dateKey); },
+        getHealth(habit, todayKey) {
+          const doneToday = this.isCompletedOn(habit, todayKey);
+          const beforeToday = [...habit.completedDates].sort().filter(d => d < todayKey);
+          const lastBefore = beforeToday.length ? beforeToday[beforeToday.length - 1] : null;
+          const yesterdayKey = DateUtils.addDays(todayKey, -1);
+          const missedDays = lastBefore
+            ? Math.max(0, DateUtils.diffDays(lastBefore, yesterdayKey))
+            : Math.max(0, DateUtils.diffDays(habit.createdAt || todayKey, yesterdayKey));
+
+          if (doneToday) {
+            if (missedDays >= 3) return { state: "recovering", label: "Recuperándose", icon: "🌦️" };
+            return { state: "healthy", label: "Sana", icon: "✨" };
+          }
+          if (missedDays >= 3) return { state: "wilted", label: "Marchita", icon: "🍂" };
+          if (missedDays >= 1) return { state: "thirsty", label: "Sedienta", icon: "💧" };
+          return { state: "healthy", label: "Sana", icon: "🌿" };
+        },
+        getStreaks(habit, todayKey) {
+          const set = new Set(habit.completedDates);
+          let current = 0;
+          let cursor = set.has(todayKey) ? todayKey : DateUtils.addDays(todayKey, -1);
+          for (let i = 0; i < 400; i++) {
+            if (set.has(cursor)) current++;
+            else if (this.isDueOnDate(habit, cursor)) break;
+            cursor = DateUtils.addDays(cursor, -1);
+          }
+          let best = 0, run = 0;
+          const sorted = [...set].sort();
+          if (sorted.length) {
+            let day = sorted[0];
+            const end = todayKey > sorted[sorted.length - 1] ? todayKey : sorted[sorted.length - 1];
+            const span = Math.min(730, Math.max(1, DateUtils.diffDays(day, end) + 1));
+            for (let i = 0; i < span; i++) {
+              if (set.has(day)) { run++; if (run > best) best = run; }
+              else if (this.isDueOnDate(habit, day)) { run = 0; }
+              day = DateUtils.addDays(day, 1);
+            }
+          }
+          return { current, best: Math.max(best, current) };
+        }
+      };
+
+      const PixelGardenSVG = {
+        render(speciesId, stageLevel, healthState, doneToday) {
+          const sp = PLANT_SPECIES[speciesId] || PLANT_SPECIES.sunflower;
+          let leaf = sp.leaf, leafDark = sp.leafDark, petal = sp.petal;
+          let soil = doneToday ? "#5b3b24" : "#8b6443";
+          if (healthState === "thirsty") { leaf = "#8fa864"; leafDark = "#6e8549"; soil = "#b38c67"; }
+          else if (healthState === "wilted") { leaf = "#9c8964"; leafDark = "#786647"; petal = "#b38a7c"; soil = "#c2a88c"; }
+          else if (healthState === "recovering") { leaf = "#6fb379"; leafDark = "#4f8a58"; }
+
+          const rects = [];
+          const px = (x, y, w, h, fill) => rects.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`);
+          px(3, 11, 10, 1, sp.potRim);
+          px(4, 12, 8, 3, sp.pot);
+          px(5, 15, 6, 1, sp.pot);
+          px(4, 10, 8, 1, soil);
+
+          if (stageLevel === 1) {
+            px(7, 9, 2, 2, "#b5834c");
+          } else if (stageLevel === 2) {
+            px(7, 8, 2, 3, leafDark); px(5, 7, 2, 2, leaf); px(9, 7, 2, 2, leaf);
+          } else if (stageLevel === 3) {
+            px(7, 6, 2, 5, leafDark); px(4, 7, 3, 2, leaf); px(9, 6, 3, 2, leaf); px(6, 5, 4, 2, leaf);
+          } else if (stageLevel === 4) {
+            px(7, 4, 2, 7, leafDark); px(4, 6, 3, 2, leaf); px(9, 6, 3, 2, leaf); px(6, 3, 4, 2, leaf);
+          } else {
+            px(7, 5, 2, 6, leafDark); px(4, 7, 3, 2, leaf); px(9, 7, 3, 2, leaf);
+            px(5, 1, 6, 5, petal); px(6, 2, 4, 3, sp.center);
+          }
+          if (healthState === "thirsty") {
+            px(13, 2, 1, 1, "#5bb5df"); px(12, 3, 3, 2, "#3a8fb7");
+          }
+          return `<svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true">${rects.join("")}</svg>`;
+        }
+      };
+
+      /* ========================================================================
+         4. ALMACENAMIENTO LOCAL Y DATOS DE EJEMPLO
+         ======================================================================== */
+      const STORAGE_KEY = "jardin_habitos_mobile_v1";
+
+      function buildDemoData() {
+        const today = DateUtils.todayKey();
+        const waterDates = [];
+        for (let i = 0; i <= 30; i++) waterDates.push(DateUtils.addDays(today, -i));
+        return {
+          theme: "light",
+          lastActiveDate: today,
+          globalReminder: { enabled: false, time: "20:00" },
+          habits: [
+            { id: "hab-1", name: "Beber 2L de agua", emoji: "💧", plantType: "sunflower", frequency: "daily", daysOfWeek: [0,1,2,3,4,5,6], completedDates: waterDates.sort(), createdAt: DateUtils.addDays(today, -31), reminderTime: "" },
+            { id: "hab-2", name: "Leer 20 páginas", emoji: "📖", plantType: "lavender", frequency: "daily", daysOfWeek: [0,1,2,3,4,5,6], completedDates: [DateUtils.addDays(today, -2), DateUtils.addDays(today, -3), DateUtils.addDays(today, -4), DateUtils.addDays(today, -5), DateUtils.addDays(today, -6), DateUtils.addDays(today, -7)].sort(), createdAt: DateUtils.addDays(today, -10), reminderTime: "" },
+            { id: "hab-3", name: "Meditar 10 minutos", emoji: "🧘", plantType: "bonsai", frequency: "daily", daysOfWeek: [0,1,2,3,4,5,6], completedDates: [DateUtils.addDays(today, -4), DateUtils.addDays(today, -5), DateUtils.addDays(today, -6)].sort(), createdAt: DateUtils.addDays(today, -9), reminderTime: "" }
+          ]
+        };
+      }
+
+      const Store = {
+        load() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return buildDemoData();
+            return this.sanitize(JSON.parse(raw));
+          } catch (_) {
+            return buildDemoData();
+          }
+        },
+        sanitize(data) {
+          if (!data || !Array.isArray(data.habits)) throw new Error("Inválido");
+          const validSpecies = Object.keys(PLANT_SPECIES);
+          return {
+            theme: data.theme === "dark" ? "dark" : "light",
+            lastActiveDate: typeof data.lastActiveDate === "string" ? data.lastActiveDate : DateUtils.todayKey(),
+            globalReminder: data.globalReminder && typeof data.globalReminder === "object"
+              ? { enabled: Boolean(data.globalReminder.enabled), time: data.globalReminder.time || "20:00" }
+              : { enabled: false, time: "20:00" },
+            habits: data.habits.filter(h => h && typeof h.name === "string" && h.name.trim()).map((h, i) => ({
+              id: typeof h.id === "string" ? h.id : `hab-${Date.now()}-${i}`,
+              name: h.name.trim().slice(0, 80),
+              emoji: h.emoji || "🌱",
+              plantType: validSpecies.includes(h.plantType) ? h.plantType : "sunflower",
+              frequency: h.frequency === "custom" ? "custom" : "daily",
+              daysOfWeek: Array.isArray(h.daysOfWeek) && h.daysOfWeek.length ? h.daysOfWeek : [0,1,2,3,4,5,6],
+              completedDates: Array.isArray(h.completedDates) ? [...new Set(h.completedDates.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort() : [],
+              createdAt: typeof h.createdAt === "string" ? h.createdAt : DateUtils.todayKey(),
+              reminderTime: typeof h.reminderTime === "string" ? h.reminderTime : ""
+            }))
+          };
+        },
+        save(st) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+        }
+      };
+
+      /* ========================================================================
+         5. ESTADO Y RENDERIZADO DE LA APP
+         ======================================================================== */
+      let state = Store.load();
+      let currentFilter = "all";
+      let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      let confirmCallback = null;
+      let formEmoji = EMOJI_OPTIONS[0];
+      let formSpecies = "sunflower";
+      let formDays = [1, 2, 3, 4, 5];
+
+      const els = {
+        todayLabel: document.getElementById("today-label"),
+        brandIcon: document.getElementById("brand-pixel-icon"),
+        btnTheme: document.getElementById("btn-theme"),
+        btnNewHabit: document.getElementById("btn-new-habit"),
+        reminderIcon: document.getElementById("reminder-icon"),
+        reminderTitle: document.getElementById("reminder-title"),
+        reminderSub: document.getElementById("reminder-sub"),
+        gardenGrid: document.getElementById("garden-grid"),
+        gardenCountLabel: document.getElementById("garden-count-label"),
+        todayList: document.getElementById("today-list"),
+        globalNotifTime: document.getElementById("global-notif-time"),
+        notifStatusText: document.getElementById("notif-status-text"),
+        statsKpis: document.getElementById("stats-kpis"),
+        calendarMonthLabel: document.getElementById("calendar-month-label"),
+        calendarGrid: document.getElementById("calendar-grid"),
+        calendarDayDetail: document.getElementById("calendar-day-detail"),
+        habitModal: document.getElementById("habit-modal"),
+        habitModalTitle: document.getElementById("habit-modal-title"),
+        habitForm: document.getElementById("habit-form"),
+        habitIdInput: document.getElementById("habit-id"),
+        habitNameInput: document.getElementById("habit-name-input"),
+        habitFreqSelect: document.getElementById("habit-freq-select"),
+        customDaysGroup: document.getElementById("custom-days-group"),
+        habitNotifInput: document.getElementById("habit-notif-input"),
+        emojiPicker: document.getElementById("emoji-picker"),
+        speciesPicker: document.getElementById("species-picker"),
+        daysPicker: document.getElementById("days-picker"),
+        btnDeleteHabit: document.getElementById("btn-delete-habit"),
+        confirmModal: document.getElementById("confirm-modal"),
+        confirmMessage: document.getElementById("confirm-message"),
+        toastContainer: document.getElementById("toast-container")
+      };
+
+      function showToast(msg) {
+        const div = document.createElement("div");
+        div.className = "toast";
+        div.textContent = msg;
+        els.toastContainer.appendChild(div);
+        setTimeout(() => div.remove(), 2800);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function renderAll() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        els.btnTheme.textContent = state.theme === "dark" ? "☀️" : "🌙";
+        NativeBridge.syncStatusBar(state.theme);
+
+        const todayKey = DateUtils.todayKey();
+        els.todayLabel.textContent = DateUtils.formatReadable(new Date());
+        els.brandIcon.innerHTML = PixelGardenSVG.render("sunflower", 5, "healthy", true);
+
+        const dueToday = state.habits.filter(h => PlantEngine.isDueOnDate(h, todayKey));
+        const pending = dueToday.filter(h => !PlantEngine.isCompletedOn(h, todayKey)).length;
+
+        if (state.habits.length === 0) {
+          els.reminderIcon.textContent = "🌱";
+          els.reminderIcon.classList.remove("done");
+          els.reminderTitle.textContent = "Tu jardín espera su primera semilla";
+          els.reminderSub.textContent = "Toca + Nuevo para plantar tu primer hábito.";
+        } else if (pending === 0) {
+          els.reminderIcon.textContent = "🌸";
+          els.reminderIcon.classList.add("done");
+          els.reminderTitle.textContent = "¡Hoy te faltan 0 hábitos!";
+          els.reminderSub.textContent = "Todo tu jardín está regado por hoy.";
+        } else {
+          els.reminderIcon.textContent = "💧";
+          els.reminderIcon.classList.remove("done");
+          els.reminderTitle.textContent = `Hoy te ${pending === 1 ? "falta 1 hábito" : `faltan ${pending} hábitos`}`;
+          els.reminderSub.textContent = "Riega tus plantas con un toque suave.";
+        }
+
+        renderGarden(todayKey);
+        renderTodayTab(todayKey);
+        renderStats(todayKey);
+      }
+
+      function renderGarden(todayKey) {
+        els.gardenGrid.innerHTML = "";
+        if (state.habits.length === 0) {
+          els.gardenCountLabel.textContent = "0 plantas";
+          els.gardenGrid.innerHTML = `<div class="empty-state"><h2>Sin plantas aún</h2><p>Crea un hábito para empezar tu jardín.</p></div>`;
+          return;
+        }
+        const list = state.habits.filter(h => {
+          const done = PlantEngine.isCompletedOn(h, todayKey);
+          const due = PlantEngine.isDueOnDate(h, todayKey);
+          const health = PlantEngine.getHealth(h, todayKey);
+          if (currentFilter === "pending") return due && !done;
+          if (currentFilter === "attention") return health.state === "thirsty" || health.state === "wilted";
+          return true;
+        });
+        els.gardenCountLabel.textContent = `${list.length} de ${state.habits.length}`;
+
+        list.forEach(habit => {
+          const total = habit.completedDates.length;
+          const stage = PlantEngine.getStage(total);
+          const health = PlantEngine.getHealth(habit, todayKey);
+          const doneToday = PlantEngine.isCompletedOn(habit, todayKey);
+          const dueToday = PlantEngine.isDueOnDate(habit, todayKey);
+          const streaks = PlantEngine.getStreaks(habit, todayKey);
+
+          const card = document.createElement("article");
+          card.className = "plant-card";
+          card.dataset.habitId = habit.id;
+          if (doneToday) card.classList.add("is-done-today");
+          else if (health.state === "thirsty") card.classList.add("is-thirsty");
+          else if (health.state === "wilted") card.classList.add("is-wilted");
+
+          card.innerHTML = `
+            <div class="plant-card-head">
+              <div class="plant-title-wrap">
+                <span class="habit-emoji" aria-hidden="true">${habit.emoji}</span>
+                <div style="min-width:0;">
+                  <h3 class="habit-name">${escapeHtml(habit.name)}</h3>
+                  <p class="habit-freq">${habit.frequency === "daily" ? "Diario" : habit.daysOfWeek.map(d => WEEKDAYS_SHORT[d]).join(" · ")}</p>
+                </div>
+              </div>
+              <button type="button" class="card-menu-btn" aria-label="Editar ${escapeHtml(habit.name)}">⚙️</button>
+            </div>
+            <div class="garden-plot">
+              <div class="plant-svg-wrap">${PixelGardenSVG.render(habit.plantType, stage.level, health.state, doneToday)}</div>
+              <div class="plot-badges">
+                <span class="status-chip chip-stage">Etapa ${stage.level}/5 · ${stage.label}</span>
+                <span class="status-chip chip-${health.state}">${health.icon} ${health.label}</span>
+              </div>
+            </div>
+            <div class="plant-meta-row">
+              <span>🔥 Racha: <strong>${streaks.current}d</strong></span>
+              <span>🌱 Total: <strong>${total}d</strong></span>
+            </div>
+            <button type="button" class="${doneToday ? "water-btn done" : dueToday ? "water-btn" : "water-btn not-due"}">
+              ${doneToday ? "✓ Regado hoy" : "💧 Regar hoy"}
+            </button>
+          `;
+          card.querySelector(".card-menu-btn").addEventListener("click", () => openHabitModal(habit.id));
+          card.querySelector(".water-btn").addEventListener("click", () => toggleHabitToday(habit.id));
+          els.gardenGrid.appendChild(card);
+        });
+      }
+
+      function renderTodayTab(todayKey) {
+        els.todayList.innerHTML = "";
+        const due = state.habits.filter(h => PlantEngine.isDueOnDate(h, todayKey));
+        if (due.length === 0) {
+          els.todayList.innerHTML = `<div class="empty-state"><p>No hay hábitos programados para hoy.</p></div>`;
+        } else {
+          due.forEach(h => {
+            const done = PlantEngine.isCompletedOn(h, todayKey);
+            const row = document.createElement("div");
+            row.className = `today-row ${done ? "done" : ""}`;
+            row.innerHTML = `
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span style="font-size:1.35rem;">${h.emoji}</span>
+                <div style="min-width:0;">
+                  <strong style="display:block;overflow-wrap:anywhere;">${escapeHtml(h.name)}</strong>
+                  <span class="habit-freq">${h.reminderTime ? `🔔 ${h.reminderTime}` : "Sin recordatorio propio"}</span>
+                </div>
+              </div>
+              <button type="button" class="today-check-btn" aria-label="Marcar ${escapeHtml(h.name)}">${done ? "✓" : "💧"}</button>
+            `;
+            row.querySelector(".today-check-btn").addEventListener("click", () => toggleHabitToday(h.id));
+            els.todayList.appendChild(row);
+          });
+        }
+
+        els.globalNotifTime.value = state.globalReminder.time || "20:00";
+        els.notifStatusText.textContent = state.globalReminder.enabled
+          ? `Recordatorio diario activo a las ${state.globalReminder.time}.`
+          : "Recordatorio diario desactivado.";
+      }
+
+      function renderStats(todayKey) {
+        let bestCur = 0, bestAll = 0, sched = 0, comp = 0;
+        state.habits.forEach(h => {
+          const s = PlantEngine.getStreaks(h, todayKey);
+          if (s.current > bestCur) bestCur = s.current;
+          if (s.best > bestAll) bestAll = s.best;
+        });
+        for (let i = 0; i < 7; i++) {
+          const k = DateUtils.addDays(todayKey, -i);
+          state.habits.forEach(h => {
+            if (PlantEngine.isDueOnDate(h, k)) {
+              sched++;
+              if (PlantEngine.isCompletedOn(h, k)) comp++;
+            }
+          });
+        }
+        const pct = sched > 0 ? Math.round((comp / sched) * 100) : 0;
+        const total = state.habits.reduce((a, h) => a + h.completedDates.length, 0);
+
+        els.statsKpis.innerHTML = `
+          <div class="kpi-card"><p class="kpi-label">Racha actual</p><p class="kpi-value">🔥 ${bestCur}d</p></div>
+          <div class="kpi-card"><p class="kpi-label">Mejor racha</p><p class="kpi-value">🏆 ${bestAll}d</p></div>
+          <div class="kpi-card"><p class="kpi-label">Semanal</p><p class="kpi-value">📈 ${pct}%</p></div>
+          <div class="kpi-card"><p class="kpi-label">Riegos</p><p class="kpi-value">💧 ${total}</p></div>
+        `;
+
+        const y = calendarMonth.getFullYear(), m = calendarMonth.getMonth();
+        els.calendarMonthLabel.textContent = calendarMonth.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+        els.calendarGrid.innerHTML = "";
+        for (let i = 0; i < offset; i++) {
+          const b = document.createElement("div"); b.className = "cal-day empty"; els.calendarGrid.appendChild(b);
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const k = DateUtils.toKey(new Date(y, m, d));
+          const due = state.habits.filter(h => PlantEngine.isDueOnDate(h, k)).length;
+          const done = state.habits.filter(h => PlantEngine.isCompletedOn(h, k)).length;
+          const r = due > 0 ? done / due : (done > 0 ? 1 : 0);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day";
+          if (r >= 1 && done > 0) btn.classList.add("lvl-3");
+          else if (r >= 0.5) btn.classList.add("lvl-2");
+          else if (done > 0) btn.classList.add("lvl-1");
+          if (k === todayKey) btn.classList.add("is-today");
+          btn.textContent = d;
+          btn.addEventListener("click", () => { els.calendarDayDetail.textContent = `${k}: ${done} de ${Math.max(due, done)} hábitos.`; });
+          els.calendarGrid.appendChild(btn);
+        }
+      }
+
+      async function toggleHabitToday(habitId) {
+        const todayKey = DateUtils.todayKey();
+        const habit = state.habits.find(h => h.id === habitId);
+        if (!habit) return;
+        const prevStage = PlantEngine.getStage(habit.completedDates.length).level;
+        const idx = habit.completedDates.indexOf(todayKey);
+
+        if (idx >= 0) {
+          habit.completedDates.splice(idx, 1);
+          NativeBridge.hapticWater();
+        } else {
+          habit.completedDates.push(todayKey);
+          habit.completedDates.sort();
+          const newStage = PlantEngine.getStage(habit.completedDates.length).level;
+          if (newStage === 5 && prevStage < 5) {
+            NativeBridge.hapticBloom();
+            showToast(`🌸 ¡${habit.name} ha florecido!`);
+          } else {
+            NativeBridge.hapticWater();
+          }
+        }
+        Store.save(state);
+        renderAll();
+        if (idx < 0) {
+          const card = els.gardenGrid.querySelector(`[data-habit-id="${habitId}"]`);
+          if (card) { card.classList.add("just-watered"); setTimeout(() => card.classList.remove("just-watered"), 800); }
+        }
+      }
+
+      function renderModalPickers() {
+        els.emojiPicker.innerHTML = "";
+        EMOJI_OPTIONS.forEach(em => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = `emoji-opt ${formEmoji === em ? "selected" : ""}`; b.textContent = em;
+          b.addEventListener("click", () => { formEmoji = em; renderModalPickers(); });
+          els.emojiPicker.appendChild(b);
+        });
+        els.speciesPicker.innerHTML = "";
+        Object.entries(PLANT_SPECIES).forEach(([id, sp]) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = `species-opt ${formSpecies === id ? "selected" : ""}`;
+          b.innerHTML = `<span style="width:34px;height:34px;display:block;">${PixelGardenSVG.render(id, 5, "healthy", true)}</span><span>${sp.name}</span>`;
+          b.addEventListener("click", () => { formSpecies = id; renderModalPickers(); });
+          els.speciesPicker.appendChild(b);
+        });
+        els.daysPicker.innerHTML = "";
+        WEEKDAYS_SHORT.forEach((lbl, dow) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = `day-chip ${formDays.includes(dow) ? "selected" : ""}`; b.textContent = lbl;
+          b.addEventListener("click", () => {
+            if (formDays.includes(dow)) { if (formDays.length > 1) formDays = formDays.filter(d => d !== dow); }
+            else { formDays = [...formDays, dow].sort(); }
+            renderModalPickers();
+          });
+          els.daysPicker.appendChild(b);
+        });
+      }
+
+      function openHabitModal(habitId = null) {
+        const h = habitId ? state.habits.find(x => x.id === habitId) : null;
+        els.habitModalTitle.textContent = h ? "Editar hábito" : "Nuevo hábito";
+        els.habitIdInput.value = h ? h.id : "";
+        els.habitNameInput.value = h ? h.name : "";
+        formEmoji = h ? h.emoji : EMOJI_OPTIONS[0];
+        formSpecies = h ? h.plantType : "sunflower";
+        els.habitFreqSelect.value = h ? h.frequency : "daily";
+        formDays = h && h.daysOfWeek.length ? [...h.daysOfWeek] : [1,2,3,4,5];
+        els.habitNotifInput.value = h && h.reminderTime ? h.reminderTime : "";
+        els.customDaysGroup.style.display = els.habitFreqSelect.value === "custom" ? "block" : "none";
+        els.btnDeleteHabit.style.display = h ? "inline-flex" : "none";
+        renderModalPickers();
+        els.habitModal.classList.add("open");
+      }
+
+      function closeHabitModal() { els.habitModal.classList.remove("open"); }
+      function openConfirm(msg, cb) { els.confirmMessage.textContent = msg; confirmCallback = cb; els.confirmModal.classList.add("open"); }
+      function closeConfirm() { els.confirmModal.classList.remove("open"); confirmCallback = null; }
+
+      function bindEvents() {
+        document.querySelectorAll(".nav-item").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".nav-item").forEach(b => b.setAttribute("aria-selected", "false"));
+            document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+            btn.setAttribute("aria-selected", "true");
+            const panel = document.getElementById(btn.getAttribute("aria-controls"));
+            if (panel) panel.classList.add("active");
+          });
+        });
+
+        document.querySelectorAll(".pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.filter;
+            renderGarden(DateUtils.todayKey());
+          });
+        });
+
+        els.btnTheme.addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          Store.save(state);
+          renderAll();
+        });
+
+        els.btnNewHabit.addEventListener("click", () => openHabitModal());
+        document.getElementById("btn-close-modal").addEventListener("click", closeHabitModal);
+        document.getElementById("btn-cancel-modal").addEventListener("click", closeHabitModal);
+        els.habitFreqSelect.addEventListener("change", () => {
+          els.customDaysGroup.style.display = els.habitFreqSelect.value === "custom" ? "block" : "none";
+        });
+
+        els.habitForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = els.habitNameInput.value.trim();
+          if (!name) return;
+          const id = els.habitIdInput.value;
+          const freq = els.habitFreqSelect.value;
+          const days = freq === "daily" ? [0,1,2,3,4,5,6] : [...formDays];
+          const reminderTime = els.habitNotifInput.value || "";
+
+          if (id) {
+            const target = state.habits.find(h => h.id === id);
+            if (target) {
+              target.name = name.slice(0, 80);
+              target.emoji = formEmoji;
+              target.plantType = formSpecies;
+              target.frequency = freq;
+              target.daysOfWeek = days;
+              target.reminderTime = reminderTime;
+            }
+          } else {
+            state.habits.push({
+              id: `hab-${Date.now()}`,
+              name: name.slice(0, 80),
+              emoji: formEmoji,
+              plantType: formSpecies,
+              frequency: freq,
+              daysOfWeek: days,
+              completedDates: [],
+              createdAt: DateUtils.todayKey(),
+              reminderTime
+            });
+          }
+          Store.save(state);
+          await NativeBridge.scheduleAllNotifications(state);
+          closeHabitModal();
+          renderAll();
+          showToast("Hábito guardado.");
+        });
+
+        els.btnDeleteHabit.addEventListener("click", () => {
+          const id = els.habitIdInput.value;
+          if (!id) return;
+          closeHabitModal();
+          openConfirm("¿Eliminar esta planta del jardín?", async () => {
+            state.habits = state.habits.filter(h => h.id !== id);
+            Store.save(state);
+            await NativeBridge.scheduleAllNotifications(state);
+            renderAll();
+          });
+        });
+
+        document.getElementById("btn-confirm-cancel").addEventListener("click", closeConfirm);
+        document.getElementById("btn-confirm-ok").addEventListener("click", () => {
+          const cb = confirmCallback; closeConfirm(); if (cb) cb();
+        });
+
+        document.getElementById("btn-save-notif").addEventListener("click", async () => {
+          state.globalReminder = { enabled: true, time: els.globalNotifTime.value || "20:00" };
+          Store.save(state);
+          const res = await NativeBridge.scheduleAllNotifications(state);
+          renderAll();
+          showToast(res.native && !res.granted ? "Permiso de notificaciones denegado." : "Recordatorio guardado.");
+        });
+
+        document.getElementById("btn-disable-notif").addEventListener("click", async () => {
+          state.globalReminder.enabled = false;
+          Store.save(state);
+          await NativeBridge.scheduleAllNotifications(state);
+          renderAll();
+          showToast("Recordatorio desactivado.");
+        });
+
+        document.getElementById("btn-prev-month").addEventListener("click", () => {
+          calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
+          renderStats(DateUtils.todayKey());
+        });
+        document.getElementById("btn-next-month").addEventListener("click", () => {
+          calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
+          renderStats(DateUtils.todayKey());
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = `jardin-habitos-${DateUtils.todayKey()}.json`;
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          showToast("JSON exportado.");
+        });
+
+        const imp = document.getElementById("import-file-input");
+        document.getElementById("btn-import-json").addEventListener("click", () => imp.click());
+        imp.addEventListener("change", (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = async () => {
+            try {
+              state = Store.sanitize(JSON.parse(String(r.result)));
+              Store.save(state);
+              await NativeBridge.scheduleAllNotifications(state);
+              renderAll();
+              showToast("Datos importados.");
+            } catch (_) { showToast("JSON inválido."); }
+            imp.value = "";
+          };
+          r.readAsText(f);
+        });
+
+        document.getElementById("btn-reset-demo").addEventListener("click", () => {
+          openConfirm("¿Cargar los 3 hábitos de ejemplo?", () => {
+            state = buildDemoData(); Store.save(state); renderAll(); showToast("Ejemplo cargado.");
+          });
+        });
+
+        const checkRollover = () => {
+          const now = DateUtils.todayKey();
+          if (state.lastActiveDate !== now) {
+            state.lastActiveDate = now;
+            Store.save(state);
+            renderAll();
+          }
+        };
+        setInterval(checkRollover, 30000);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) checkRollover(); });
+        NativeBridge.onAppResume(checkRollover);
+      }
+
+      bindEvents();
+      renderAll();
+      NativeBridge.hideSplash();
+    })();
+  </script>
+</body>
+</html>
