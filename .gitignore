@@ -1,0 +1,10 @@
+node_modules/
+dist/
+android/app/build/
+ios/App/Pods/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env
+.DS_Store

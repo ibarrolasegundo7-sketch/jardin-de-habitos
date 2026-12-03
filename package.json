@@ -1,9 +1,12 @@
 {
-  "name": "jardin-de-habitos-mobile",
+  "name": "jardin-de-habitos",
   "version": "1.0.0",
-  "description": "Jardín de Hábitos - App móvil offline de seguimiento de hábitos con plantas pixel art",
+  "type": "module",
+  "description": "Jardín de Hábitos - App móvil y PWA local-first con jardín pixel art interactivo",
   "private": true,
   "scripts": {
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
+    "build": "node scripts/build-www.mjs",
     "cap:sync": "npx cap sync",
     "cap:android": "npx cap open android",
     "cap:ios": "npx cap open ios",
@@ -12,8 +15,11 @@
   "dependencies": {
     "@capacitor/app": "^6.0.1",
     "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
     "@capacitor/haptics": "^6.0.1",
+    "@capacitor/keyboard": "^6.0.2",
     "@capacitor/local-notifications": "^6.1.1",
+    "@capacitor/share": "^6.0.1",
     "@capacitor/splash-screen": "^6.0.2",
     "@capacitor/status-bar": "^6.0.1"
   },

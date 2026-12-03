@@ -1,0 +1,51 @@
+name: CI - Pruebas, Build y GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar dependencias (si existe package-lock.json)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Ejecutar pruebas automatizadas
+        run: npm test
+      - name: Compilar bundle web / PWA
+        run: npm run build
+      - name: Subir artefacto web
+        uses: actions/upload-artifact@v4
+        with:
+          name: jardin-de-habitos-web
+          path: www/
+
+  deploy-pages:
+    needs: test-and-build
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jardin-de-habitos-web
+          path: www/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www/
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -20,8 +20,11 @@
       "backgroundColor": "#f6f2e9"
     },
     "LocalNotifications": {
-      "smallIcon": "ic_stat_icon_config_sample",
       "iconColor": "#4c8c57"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "resizeOnFullScreen": true
     }
   }
 }
